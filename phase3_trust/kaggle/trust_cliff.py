@@ -35,20 +35,32 @@ MODELS = {"1.7B": "Qwen/Qwen3-1.7B", "0.6B": "Qwen/Qwen3-0.6B"}
 QUANTS = ["F16", "Q8_0", "Q4_K_M", "Q3_K_M", "Q2_K"]
 
 # ---------------- llama.cpp build ----------------
-LC = "/tmp/llama.cpp"; HAVE_LC = False
+# Try a CUDA build (nvcc pointed to explicitly), then a CPU build; quantisation quality does not depend on the GPU.
+LC = "/tmp/llama.cpp"; HAVE_LC = False; LC_GPU = False
+env = dict(os.environ, CUDACXX="/usr/local/cuda/bin/nvcc", PATH="/usr/local/cuda/bin:" + os.environ.get("PATH", ""))
 try:
-    t0 = time.time()
     subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/ggml-org/llama.cpp", LC], check=True)
-    subprocess.run(["cmake", "-S", LC, "-B", f"{LC}/build", "-DGGML_CUDA=ON", "-DCMAKE_CUDA_ARCHITECTURES=75",
-                    "-DLLAMA_CURL=OFF", "-DCMAKE_BUILD_TYPE=Release"], check=True, capture_output=True)
-    subprocess.run(["cmake", "--build", f"{LC}/build", "-j", "4", "--target", "llama-server", "llama-quantize"],
-                   check=True, capture_output=True)
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r",
-                    f"{LC}/requirements/requirements-convert_hf_to_gguf.txt"], check=False)
-    HAVE_LC = True; RES["notes"].append(f"llama.cpp built in {time.time()-t0:.0f}s")
 except Exception as e:
-    RES["notes"].append("llama.cpp build failed, using transformers + bitsandbytes: " + repr(e)[:300])
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "bitsandbytes"], check=False)
+    RES["notes"].append("git clone failed " + repr(e)[:200])
+for gpu in (True, False):
+    if HAVE_LC or not os.path.isdir(LC): break
+    t0 = time.time(); bd = f"{LC}/build"; shutil.rmtree(bd, ignore_errors=True)
+    flags = ["-DGGML_CUDA=ON", "-DCMAKE_CUDA_ARCHITECTURES=75"] if gpu else ["-DGGML_CUDA=OFF"]
+    r1 = subprocess.run(["cmake", "-S", LC, "-B", bd, *flags, "-DLLAMA_CURL=OFF", "-DCMAKE_BUILD_TYPE=Release"],
+                        capture_output=True, text=True, env=env)
+    r2 = r1 if r1.returncode else subprocess.run(["cmake", "--build", bd, "-j", "4", "--target", "llama-server", "llama-quantize"],
+                                                 capture_output=True, text=True, env=env)
+    if r1.returncode == 0 and r2.returncode == 0:
+        HAVE_LC, LC_GPU = True, gpu
+        # not the requirements file: it pins a CPU torch and would replace Kaggle's CUDA build
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "sentencepiece", "protobuf"], check=False)
+        RES["notes"].append(f"llama.cpp {'CUDA' if gpu else 'CPU'} build in {time.time()-t0:.0f}s")
+    else:
+        RES["notes"].append(f"llama.cpp {'CUDA' if gpu else 'CPU'} build failed: " + (r2.stderr or r1.stderr or "")[-600:])
+    log(RES["notes"][-1])
+if not HAVE_LC:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "bitsandbytes"], check=False)
+    RES["notes"].append("falling back to transformers + bitsandbytes (fp16 / int8 / nf4)")
 log(RES["notes"][-1]); save()
 
 
@@ -134,7 +146,7 @@ def clean(s):
 
 class LlamaServer:
     def __init__(self, gguf):
-        self.p = subprocess.Popen([f"{LC}/build/bin/llama-server", "-m", gguf, "-ngl", "99", "-c", "16384", "-np", "8",
+        self.p = subprocess.Popen([f"{LC}/build/bin/llama-server", "-m", gguf, "-ngl", "99" if LC_GPU else "0", "-c", "16384", "-np", "8",
                                    "--port", "8080", "-t", "4"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(180):
             try:

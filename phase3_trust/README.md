@@ -22,4 +22,20 @@ If the llama.cpp CUDA build fails on Kaggle, the script falls back to transforme
 
 ## Results
 
-(filled in after the Kaggle run)
+### Run 1: model size at full precision (Kaggle T4, 140 held-out prompts, Tamil and English)
+
+| Model | Verifier pass (greedy) | After 2 retries | Falls back to template | Invented numbers | Dropped warnings | Tamil/English agree on confidence |
+|---|---|---|---|---|---|---|
+| 1.7B **slot** | 97.9% | 97.9% | 2.1% | 0 | 0 | 93% |
+| 1.7B plain | 90.0% | 90.0% | 10.0% | 0 | 0 | 93% |
+| 0.6B **slot** | **100%** | 100% | 0% | 0 | 0 | **98%** |
+| 0.6B plain | 82.9% | 85.0% | 15.0% | 0 | 0 | 93% |
+
+- **Shrinking the model hurts the plain model, not the slot model.** At 0.6B the plain model starts writing the **wrong direction** (11 of 140 messages) and paraphrasing guidelines (17); the slot model, which never writes directions or numbers itself, passes 100%.
+- No configuration invented a number or dropped a warning, and every failure was caught by the verifier, so the spoken output stayed correct (template fallback).
+- Fluency is the same across all four (chrF 0.834 to 0.841): **faithfulness moved while fluency did not**, which is exactly why a fluency metric alone would miss the problem (H2).
+- With the 0.6B model fitting a 3 GB phone (Phase 4: 11 s per message, 1.6 GB RAM) and passing 100% in slot mode, **0.6B slot is the on-device choice**.
+
+The quantisation half of the experiment (Q8 down to Q2 in llama.cpp, where the "trust cliff" is expected) failed in run 1: the llama.cpp CUDA build failed and the bitsandbytes fallback was outdated on Kaggle. Run 2 points cmake at nvcc, falls back to a CPU llama.cpp build, and upgrades bitsandbytes as a last resort.
+
+Raw: `results/run1_fp16_results.json`.

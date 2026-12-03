@@ -1,0 +1,77 @@
+{
+  "configs": {
+    "1.7B_slot_FP16": {
+      "n": 140,
+      "pass_greedy": 0.9785714285714285,
+      "pass_after_repair": 0.9785714285714285,
+      "template_fallback": 0.021428571428571463,
+      "numeric_errors_per_msg": 0.0,
+      "dropped_or_weakened_warning": 0.0,
+      "chrf": 0.8379164728445871,
+      "tokens_per_s": 23.331636332543862,
+      "size_mb": 0,
+      "ta_en_confidence_agreement": 0.9302325581395349,
+      "confidence_correct_both_langs": 0.9302325581395349,
+      "violations": {
+        "missing_confidence": 3
+      }
+    },
+    "1.7B_plain_FP16": {
+      "n": 140,
+      "pass_greedy": 0.9,
+      "pass_after_repair": 0.9,
+      "template_fallback": 0.09999999999999998,
+      "numeric_errors_per_msg": 0.0,
+      "dropped_or_weakened_warning": 0.0,
+      "chrf": 0.8356389442192398,
+      "tokens_per_s": 23.68469571247842,
+      "size_mb": 0,
+      "ta_en_confidence_agreement": 0.9302325581395349,
+      "confidence_correct_both_langs": 0.9302325581395349,
+      "violations": {
+        "guideline_not_quoted": 14,
+        "missing_confidence": 3
+      }
+    },
+    "0.6B_slot_FP16": {
+      "n": 140,
+      "pass_greedy": 1.0,
+      "pass_after_repair": 1.0,
+      "template_fallback": 0.0,
+      "numeric_errors_per_msg": 0.0,
+      "dropped_or_weakened_warning": 0.0,
+      "chrf": 0.8410717607553377,
+      "tokens_per_s": 24.973724699138973,
+      "size_mb": 0,
+      "ta_en_confidence_agreement": 0.9767441860465116,
+      "confidence_correct_both_langs": 0.9767441860465116,
+      "violations": {}
+    },
+    "0.6B_plain_FP16": {
+      "n": 140,
+      "pass_greedy": 0.8285714285714286,
+      "pass_after_repair": 0.85,
+      "template_fallback": 0.15000000000000002,
+      "numeric_errors_per_msg": 0.0,
+      "dropped_or_weakened_warning": 0.0,
+      "chrf": 0.8339053514614406,
+      "tokens_per_s": 24.634494606889497,
+      "size_mb": 0,
+      "ta_en_confidence_agreement": 0.9302325581395349,
+      "confidence_correct_both_langs": 0.9302325581395349,
+      "violations": {
+        "wrong_direction": 11,
+        "guideline_not_quoted": 17,
+        "missing_confidence": 3
+      }
+    }
+  },
+  "notes": [
+    "llama.cpp build failed, using transformers + bitsandbytes: CalledProcessError(1, ['cmake', '-S', '/tmp/llama.cpp', '-B', '/tmp/llama.cpp/build', '-DGGML_CUDA=ON', '-DCMAKE_CUDA_ARCHITECTURES=75', '-DLLAMA_CURL=OFF', '-DCMAKE_BUILD_TYPE=Release'])",
+    "1.7B slot failed: /script.py\", line 166, in __init__\n    self.m = AutoModelForCausalLM.from_pretrained(path, device_map=\"cuda\", **kw).eval()\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 571, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 279, in _wrapper\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4228, in from_pretrained\n    hf_quantizer.validate_environment(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        torch_dtype=torch_dtype,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        weights_only=weights_only,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_bnb_8bit.py\", line 73, in validate_environment\n    raise ImportError(\n        \"Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\"\n    )\nImportError: Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\n",
+    "1.7B plain failed: /script.py\", line 166, in __init__\n    self.m = AutoModelForCausalLM.from_pretrained(path, device_map=\"cuda\", **kw).eval()\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 571, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 279, in _wrapper\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4228, in from_pretrained\n    hf_quantizer.validate_environment(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        torch_dtype=torch_dtype,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        weights_only=weights_only,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_bnb_8bit.py\", line 73, in validate_environment\n    raise ImportError(\n        \"Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\"\n    )\nImportError: Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\n",
+    "0.6B slot failed: /script.py\", line 166, in __init__\n    self.m = AutoModelForCausalLM.from_pretrained(path, device_map=\"cuda\", **kw).eval()\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 571, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 279, in _wrapper\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4228, in from_pretrained\n    hf_quantizer.validate_environment(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        torch_dtype=torch_dtype,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        weights_only=weights_only,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_bnb_8bit.py\", line 73, in validate_environment\n    raise ImportError(\n        \"Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\"\n    )\nImportError: Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\n",
+    "0.6B plain failed: /script.py\", line 166, in __init__\n    self.m = AutoModelForCausalLM.from_pretrained(path, device_map=\"cuda\", **kw).eval()\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 571, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 279, in _wrapper\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4228, in from_pretrained\n    hf_quantizer.validate_environment(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        torch_dtype=torch_dtype,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        weights_only=weights_only,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_bnb_8bit.py\", line 73, in validate_environment\n    raise ImportError(\n        \"Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\"\n    )\nImportError: Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`\n"
+  ],
+  "finished": "2026-12-03 02:17:07"
+}
