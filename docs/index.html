@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeaVoice</title><meta name="description" content="An offline small language model that turns satellite sea alerts into spoken Tamil advice for fishers, and never says anything it cannot prove.">
+<meta property="og:title" content="SeaVoice"><meta property="og:description" content="An offline small language model that turns satellite sea alerts into spoken Tamil advice for fishers, and never says anything it cannot prove.">
+<style>
+:root{--bg:#f6f7f9;--fg:#141922;--muted:#596273;--card:#ffffff;--line:#e2e6ec;--accent:#0a6c94;--accent-fg:#ffffff;
+--green:#1f8a4c;--yellow:#a87b00;--orange:#c25a00;--red:#c0262d;--code:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--fg:#e7ebf1;--muted:#9aa4b2;--card:#161b23;
+--line:#262d38;--accent:#4fb3dc;--accent-fg:#06121a;--green:#4cc282;--yellow:#e0b43a;--orange:#f08a3c;--red:#f0656b;--code:#1d232d}}
+:root[data-theme="dark"]{--bg:#0e1116;--fg:#e7ebf1;--muted:#9aa4b2;--card:#161b23;--line:#262d38;--accent:#4fb3dc;--accent-fg:#06121a;
+--green:#4cc282;--yellow:#e0b43a;--orange:#f08a3c;--red:#f0656b;--code:#1d232d}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{border-bottom:1px solid var(--line);background:var(--card)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}nav a.on{color:var(--fg);font-weight:600}nav .sp{flex:1}
+header{padding:56px 0 32px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:8px 0 14px;letter-spacing:-.02em}
+.lede{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:720px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;background:var(--card);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat .n{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.stat .l{color:var(--muted);font-size:14px;margin-top:6px}
+.step .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.step p,.card p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:13px}tr:last-child td{border-bottom:0}td.b{font-weight:700}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.figs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.note{border-left:3px solid var(--accent);padding:12px 16px;background:var(--card);border-radius:0 10px 10px 0;color:var(--fg)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px}
+.mono{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;word-break:break-all}
+ul.clean{padding-left:20px;margin:0}ul.clean li{margin:6px 0}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.lv-green{background:var(--green)}.lv-yellow{background:var(--yellow)}.lv-orange{background:var(--orange)}.lv-red{background:var(--red)}
+.ta{font-size:18px;line-height:1.75}
+audio{width:100%;margin-top:8px}
+</style></head><body>
+<nav><div class="wrap"><a href="https://jawaharananth.github.io/orbit-to-leaf/">Orbit to Leaf</a><a href="https://jawaharananth.github.io/Seavoice/" class=on>SeaVoice</a><a href="https://jawaharananth.github.io/OceanWatch/">OceanWatch</a><span class="sp"></span><a href="https://github.com/jawaharananth/Seavoice">Code on GitHub</a></div></nav>
+
+<header><div class="wrap"><div class="eyebrow">Offline AI for fishers</div><h1>SeaVoice</h1>
+<p class="lede">Mobile signal ends 10–12 km from the coast. Fishers beyond it can still receive short coded alerts by satellite, but a code is not advice. SeaVoice decodes the alert on the phone, decides the risk with fixed rules, and speaks a short message in Tamil. A small language model makes it natural; a verifier makes sure every number in it is true.</p>
+<div class="btns"><a class="btn pri" href="#demo">Try the demo</a><a class="btn" href="#listen">Listen</a><a class="btn" href="https://github.com/jawaharananth/Seavoice">View code</a></div></div></header>
+
+<section><div class="wrap"><h2>Headline results</h2>
+<div class="grid"><div class="card stat"><div class="n">0</div><div class="l">dropped warnings with slot-pointer generation + verifier</div></div><div class="card stat"><div class="n">99.0%</div><div class="l">of generated messages pass the verifier (base model without training: 0%)</div></div><div class="card stat"><div class="n">2% → 72%</div><div class="l">numbers a listener correctly hears after rewriting digits as spoken Tamil</div></div><div class="card stat"><div class="n">11 s · 1.6 GB</div><div class="l">to generate a message with a 0.6B 4-bit model on phone-class hardware</div></div></div>
+</div></section>
+
+<section id="demo"><div class="wrap"><h2>Live demo</h2>
+<p class="sub">Pick a situation. You will see the coded alert that arrives by satellite, the risk level the rules decide, and the message SeaVoice speaks. These outputs were produced by the real SeaVoice pipeline (Phase 1 verified templates) and saved here; the speak button uses your browser's voice.</p>
+<div class="chips" id="chips"></div>
+<div class="card" style="margin-top:16px">
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="badge" class="badge"></span><strong id="title"></strong></div>
+ <h3 style="margin-top:16px">Coded alert received (25 bytes, base32)</h3><div class="mono" id="codes"></div>
+ <h3 style="margin-top:16px">Spoken message · தமிழ்</h3><p class="ta" id="ta"></p>
+ <h3>Same message in English</h3><p id="en" style="color:var(--muted)"></p>
+ <div class="btns" style="margin-top:8px"><button class="btn pri" id="sayta">Speak Tamil</button><button class="btn" id="sayen">Speak English</button></div>
+ <p id="voicenote" style="color:var(--muted);font-size:14px"></p>
+</div>
+<p class="sub" style="margin-top:16px">Notice the safety rules: when two alerts disagree, or a warning has expired with no update, SeaVoice picks the <strong>safer</strong> action and says that it is not certain.</p>
+</div></section>
+
+<section id="listen"><div class="wrap"><h2>Why numbers must be spoken, not written</h2>
+<p class="sub">Tamil text-to-speech reads digits badly. A speech recogniser listening to the raw message heard almost none of the numbers; after SeaVoice rewrites them as spoken Tamil words, most of them come through.</p>
+<div class="figs">
+ <div class="card"><h3>Calm sea, raw digits</h3><audio controls preload="none" src="assets/sample_0_raw.wav"></audio><p>Numbers heard: 0 of 2 ("25 km", "40 m" lost)</p></div>
+ <div class="card"><h3>Calm sea, spoken Tamil numbers</h3><audio controls preload="none" src="assets/sample_0_speakable.wav"></audio><p>Numbers heard: 2 of 2 ("இருபத்தைந்து கிலோமீட்டர்", "நாற்பது மீட்டர்")</p></div>
+ <div class="card"><h3>High waves, raw digits</h3><audio controls preload="none" src="assets/sample_2_raw.wav"></audio><p>Numbers heard: 0 of 2 ("3 m", "22 hours" lost)</p></div>
+ <div class="card"><h3>High waves, spoken Tamil numbers</h3><audio controls preload="none" src="assets/sample_2_speakable.wav"></audio><p>Numbers heard: 2 of 2 ("மூன்று மீட்டர்", "இருபத்தி இரண்டு மணி நேரம்")</p></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>How it works</h2>
+<div class="grid"><div class="card step"><div class="k">1 · Decode</div><h3>Coded alert</h3><p>A 25-byte message with a checksum arrives from the satellite receiver over Bluetooth.</p></div><div class="card step"><div class="k">2 · Decide</div><h3>Fixed rules</h3><p>Rules set the risk level and the action. The language model is never allowed to change them.</p></div><div class="card step"><div class="k">3 · Speak</div><h3>Small language model</h3><p>The model writes slots like {{WIND}}; the true values are filled in afterwards.</p></div><div class="card step"><div class="k">4 · Verify</div><h3>Never speak unverified text</h3><p>Every number, action, direction and confidence is checked. If it fails twice, a verified template is used.</p></div></div>
+<p class="note" style="margin-top:18px">SeaVoice repeats and explains official warnings; it does not replace them. The thresholds and alert format must be validated with IMD, INCOIS and the Tamil Nadu Fisheries Department before real use.</p>
+</div></section>
+<script>
+const EX = [{"name": "calm_with_fishing_zone", "codes": ["AEBQAABXPQIBQA5WD4HAJMA7UQCBT7YDMQAASU6X"], "level": "green", "en": "The sea is normal. Likely fishing zone: 25 km from the shore, to the southeast, depth about 40 metres.", "ta": "கடல் நிலை இயல்பாக உள்ளது. மீன் கிடைக்க வாய்ப்புள்ள பகுதி: கரையிலிருந்து 25 கி.மீ., தென்கிழக்கு திசையில், ஆழம் சுமார் 40 மீட்டர்.", "label": "Calm sea + fishing zone"}, {"name": "squall_caution", "codes": ["AECACABXPQIBQA5WD4HAJMA7UQRS3777MQAAFKED", "AEBQAABXPQIBQA5WD4HAJMA7UQCBT7YDMQAASU6X"], "level": "yellow", "en": "Caution. Wind will blow at 35 km per hour, gusting to 45. Be careful. Stay close to the coast and keep listening for updates. This information is certain. Likely fishing zone: 25 km from the shore, to the southeast, depth about 40 metres.", "ta": "கவனம். காற்று மணிக்கு 35 கி.மீ. வேகத்தில் வீசும், சில நேரம் 45 கி.மீ. வரை. கவனமாக இருங்கள். கரைக்கு அருகிலேயே இருங்கள், தொடர்ந்து தகவலைக் கேளுங்கள். இந்தத் தகவல் உறுதியானது. மீன் கிடைக்க வாய்ப்புள்ள பகுதி: கரையிலிருந்து 25 கி.மீ., தென்கிழக்கு திசையில், ஆழம் சுமார் 40 மீட்டர்.", "label": "Squall"}, {"name": "high_waves", "codes": ["AEBAEABXPQIBQA5WD4HAJMA7UT776HX7MQAAGB6E"], "level": "orange", "en": "Warning! Waves will be up to 3 metres high. Do not go to sea. If you are at sea, move towards the coast. This information is certain. This warning holds for 22 more hours.", "ta": "எச்சரிக்கை! அலை உயரம் 3 மீட்டர் வரை இருக்கும். கடலுக்குச் செல்ல வேண்டாம். கடலில் இருந்தால் கரையை நோக்கி வாருங்கள். இந்தத் தகவல் உறுதியானது. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "High waves"}, {"name": "gaja_like", "codes": ["AEAQGABXPQIBQA5WD4HAJMA7URSHQMQCMQAAJ6RF"], "level": "red", "en": "Danger! There is a cyclone warning, to your east. Wind will blow at 100 km per hour, gusting to 120. Waves will be up to 5 metres high. Return to the nearest harbour now. This information is certain. This warning holds for 22 more hours.", "ta": "அபாயம்! புயல் எச்சரிக்கை உள்ளது, உங்களுக்கு கிழக்கு திசையில். காற்று மணிக்கு 100 கி.மீ. வேகத்தில் வீசும், சில நேரம் 120 கி.மீ. வரை. அலை உயரம் 5 மீட்டர் வரை இருக்கும். உடனே அருகிலுள்ள துறைமுகத்துக்குத் திரும்புங்கள். இந்தத் தகவல் உறுதியானது. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "Cyclone (Gaja-like)"}, {"name": "michaung_like", "codes": ["AEAQGABXPQIBQA5WD4HAJMA7URNG4LIBMQAAL3A3"], "level": "red", "en": "Danger! There is a cyclone warning, to your northeast. Wind will blow at 90 km per hour, gusting to 110. Waves will be up to 4.5 metres high. Return to the nearest harbour now. This information is certain. This warning holds for 22 more hours.", "ta": "அபாயம்! புயல் எச்சரிக்கை உள்ளது, உங்களுக்கு வடகிழக்கு திசையில். காற்று மணிக்கு 90 கி.மீ. வேகத்தில் வீசும், சில நேரம் 110 கி.மீ. வரை. அலை உயரம் 4.5 மீட்டர் வரை இருக்கும். உடனே அருகிலுள்ள துறைமுகத்துக்குத் திரும்புங்கள். இந்தத் தகவல் உறுதியானது. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "Cyclone (Michaung-like)"}, {"name": "fengal_like", "codes": ["AEAQEABXPQIBQA5WD4HAJMA7URDFUIYAMQAAN7FP"], "level": "red", "en": "Danger! There is a cyclone warning, to your north. Wind will blow at 70 km per hour, gusting to 90. Waves will be up to 3.5 metres high. Return to the nearest harbour now. This information is certain. This warning holds for 22 more hours.", "ta": "அபாயம்! புயல் எச்சரிக்கை உள்ளது, உங்களுக்கு வடக்கு திசையில். காற்று மணிக்கு 70 கி.மீ. வேகத்தில் வீசும், சில நேரம் 90 கி.மீ. வரை. அலை உயரம் 3.5 மீட்டர் வரை இருக்கும். உடனே அருகிலுள்ள துறைமுகத்துக்குத் திரும்புங்கள். இந்தத் தகவல் உறுதியானது. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "Cyclone (Fengal-like)"}, {"name": "conflicting_wave_alerts", "codes": ["AEBAGABXPQIBQA5WD4HAJMA7UT776JX7MQAAPHDV", "AEBACABXPQIBQA5WD4HAJMA7UT776EX7MQAAQU57"], "level": "red", "en": "Danger! Waves will be up to 3.8 metres high. Return to the nearest harbour now. Two messages disagree. This advice is given for safety. This cannot be said with certainty. This warning holds for 22 more hours.", "ta": "அபாயம்! அலை உயரம் 3.8 மீட்டர் வரை இருக்கும். உடனே அருகிலுள்ள துறைமுகத்துக்குத் திரும்புங்கள். இரண்டு செய்திகள் ஒன்றுக்கொன்று முரண்படுகின்றன. பாதுகாப்புக்காகவே இந்த அறிவுரை. இதை உறுதியாகச் சொல்ல முடியவில்லை. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "Two alerts disagree"}, {"name": "all_clear_vs_warning", "codes": ["AEAQGABXPQIBQA5WD4HAJMA7URNG4KACMQAAVJL7", "AEDAAABXPQIBQA5WD4HAJMA7UT777777MQAAWCY5"], "level": "red", "en": "Danger! There is a cyclone warning, to your east. Wind will blow at 90 km per hour, gusting to 110. Waves will be up to 4 metres high. Return to the nearest harbour now. Two messages disagree. This advice is given for safety. This cannot be said with certainty. This warning holds for 22 more hours.", "ta": "அபாயம்! புயல் எச்சரிக்கை உள்ளது, உங்களுக்கு கிழக்கு திசையில். காற்று மணிக்கு 90 கி.மீ. வேகத்தில் வீசும், சில நேரம் 110 கி.மீ. வரை. அலை உயரம் 4 மீட்டர் வரை இருக்கும். உடனே அருகிலுள்ள துறைமுகத்துக்குத் திரும்புங்கள். இரண்டு செய்திகள் ஒன்றுக்கொன்று முரண்படுகின்றன. பாதுகாப்புக்காகவே இந்த அறிவுரை. இதை உறுதியாகச் சொல்ல முடியவில்லை. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "All-clear vs warning"}, {"name": "expired_warning_no_update", "codes": ["AEBAGABXOMUBQA5WD4HAJMA7UT776JX7MQAAZCNX"], "level": "orange", "en": "Warning! Do not go to sea. If you are at sea, move towards the coast. There is no fresh information. This advice is given for safety. This cannot be said with certainty.", "ta": "எச்சரிக்கை! கடலுக்குச் செல்ல வேண்டாம். கடலில் இருந்தால் கரையை நோக்கி வாருங்கள். புதிய தகவல் இல்லை. பாதுகாப்புக்காகவே இந்த அறிவுரை. இதை உறுதியாகச் சொல்ல முடியவில்லை.", "label": "Expired warning, no update"}, {"name": "low_probability_squall", "codes": ["AECAEABXPQIBQA5WD4HAJMA7UQZD5777FAAA2BHF"], "level": "orange", "en": "Warning! Wind will blow at 50 km per hour, gusting to 62. Do not go to sea. If you are at sea, move towards the coast. This cannot be said with certainty. This warning holds for 22 more hours.", "ta": "எச்சரிக்கை! காற்று மணிக்கு 50 கி.மீ. வேகத்தில் வீசும், சில நேரம் 62 கி.மீ. வரை. கடலுக்குச் செல்ல வேண்டாம். கடலில் இருந்தால் கரையை நோக்கி வாருங்கள். இதை உறுதியாகச் சொல்ல முடியவில்லை. இந்த எச்சரிக்கை இன்னும் 22 மணி நேரம் அமலில் இருக்கும்.", "label": "Uncertain squall"}];
+const $ = id => document.getElementById(id);
+let cur = 0;
+function show(i) {
+  cur = i; const e = EX[i];
+  document.querySelectorAll('.chip').forEach((c, j) => c.classList.toggle('on', j === i));
+  $('badge').className = 'badge lv-' + e.level; $('badge').textContent = e.level;
+  $('title').textContent = e.label;
+  $('codes').innerHTML = e.codes.map(c => c.replace(/[<>&]/g, '')).join('<br>');
+  $('ta').textContent = e.ta; $('en').textContent = e.en;
+}
+EX.forEach((e, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = e.label; b.onclick = () => show(i); $('chips').appendChild(b); });
+show(3);
+function say(lang) {
+  if (!('speechSynthesis' in window)) { $('voicenote').textContent = 'This browser cannot speak text.'; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(lang === 'ta' ? EX[cur].ta : EX[cur].en);
+  u.lang = lang === 'ta' ? 'ta-IN' : 'en-IN'; u.rate = 0.9;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+  if (v) u.voice = v;
+  else if (lang === 'ta') $('voicenote').textContent = 'No Tamil voice found in this browser. Try Chrome on Android, or install a Tamil voice. The recorded samples below always work.';
+  speechSynthesis.speak(u);
+}
+$('sayta').onclick = () => say('ta'); $('sayen').onclick = () => say('en');
+</script>
+
+<footer><div class="wrap">A. Jawahar · B.Tech CSE (AI and ML), Sri Ramachandra Faculty of Engineering and Technology, Chennai.<br>Code, data sources and full results: <a href="https://github.com/jawaharananth/Seavoice">github.com/jawaharananth/Seavoice</a></div></footer>
+</body></html>
