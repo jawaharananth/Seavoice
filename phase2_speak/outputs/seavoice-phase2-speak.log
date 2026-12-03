@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":14.85309726,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":14.853125901,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.85313018,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.853132784,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.853135339,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":41.874540355,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":41.874574817,"data":"I0000 00:00:1796232357.115273       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":45.870941169,"data":"17:26:01 train 3200 eval 420\n"}
+,{"stream_name":"stderr","time":56.183323271,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:07\u003c00:07,  7.39s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:07\u003c00:00,  3.70s/it]\n"}
+,{"stream_name":"stderr","time":73.274132235,"data":"\rLoading checkpoint shards:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  50%|█████     | 1/2 [00:02\u003c00:02,  2.14s/it]\rLoading checkpoint shards: 100%|██████████| 2/2 [00:02\u003c00:00,  1.10s/it]\rLoading checkpoint shards: 100%|██████████| 2/2 [00:02\u003c00:00,  1.25s/it]\n"}
+,{"stream_name":"stdout","time":74.466444427,"data":"17:26:29 base generation\n"}
+,{"stream_name":"stderr","time":74.494411961,"data":"/usr/local/lib/python3.13/dist-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.\n"}
+,{"stream_name":"stderr","time":74.494440035,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":74.494445392,"data":"/usr/local/lib/python3.13/dist-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.\n"}
+,{"stream_name":"stderr","time":74.494451011,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":74.494455274,"data":"/usr/local/lib/python3.13/dist-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.\n"}
+,{"stream_name":"stderr","time":74.49446044,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":322.667966034,"data":"`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stdout","time":325.472746938,"data":"17:30:40 plain it 0 loss 1.581 3s\n"}
+,{"stream_name":"stdout","time":564.032765818,"data":"17:34:39 plain it 100 loss 0.268 241s\n"}
+,{"stream_name":"stdout","time":813.542842985,"data":"17:38:48 plain it 200 loss 0.065 491s\n"}
+,{"stream_name":"stdout","time":1050.35438533,"data":"17:42:45 plain it 300 loss 0.040 728s\n"}
+,{"stream_name":"stdout","time":1285.203074721,"data":"17:46:40 plain it 400 loss 0.036 963s\n"}
+,{"stream_name":"stdout","time":1527.277755447,"data":"17:50:42 plain it 500 loss 0.025 1205s\n"}
+,{"stream_name":"stdout","time":1776.237765082,"data":"17:54:51 plain it 600 loss 0.024 1454s\n"}
+,{"stream_name":"stdout","time":2016.524658884,"data":"17:58:51 plain it 700 loss 0.025 1694s\n"}
+,{"stream_name":"stdout","time":2248.932374098,"data":"18:02:44 plain generation\n"}
+,{"stream_name":"stderr","time":2777.330082315,"data":"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:167: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!\n"}
+,{"stream_name":"stderr","time":2777.330120229,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":2781.854632065,"data":"18:11:37 slot it 0 loss 5.896 1s\n"}
+,{"stream_name":"stdout","time":3013.753554348,"data":"18:15:28 slot it 100 loss 0.378 233s\n"}
+,{"stream_name":"stdout","time":3226.381957721,"data":"18:19:01 slot it 200 loss 0.066 446s\n"}
+,{"stream_name":"stdout","time":3444.264521097,"data":"18:22:39 slot it 300 loss 0.041 663s\n"}
+,{"stream_name":"stdout","time":3656.885251386,"data":"18:26:12 slot it 400 loss 0.037 876s\n"}
+,{"stream_name":"stdout","time":3874.30695737,"data":"18:29:49 slot it 500 loss 0.032 1094s\n"}
+,{"stream_name":"stdout","time":4099.146384721,"data":"18:33:34 slot it 600 loss 0.030 1318s\n"}
+,{"stream_name":"stdout","time":4320.680650915,"data":"18:37:15 slot it 700 loss 0.028 1540s\n"}
+,{"stream_name":"stdout","time":4531.715620435,"data":"18:40:46 slot generation\n"}
+,{"stream_name":"stdout","time":4987.715425899,"data":"18:48:22 DONE\n"}
+,{"stream_name":"stderr","time":4993.77005857,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4993.770090739,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4993.957619231,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4993.957643419,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4994.703861655,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4995.213086642,"data":"[NbConvertApp] Writing 312764 bytes to __results__.html\n"}
+]

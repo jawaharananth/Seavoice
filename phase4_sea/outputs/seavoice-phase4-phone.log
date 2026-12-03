@@ -1,0 +1,84 @@
+[{"stream_name":"stderr","time":19.018380923,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":19.018434133,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.018440313,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.018445083,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.018448263,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191208038,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":365.191237098,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":365.191244178,"data":"grpcio-tools 1.85.1 requires protobuf\u003c8.0.0,\u003e=7.35.1, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191248858,"data":"a2a-sdk 1.3.1 requires protobuf\u003e=5.29.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191252958,"data":"onnx 1.23.2 requires protobuf\u003e=6.31.1, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191257328,"data":"google-cloud-texttospeech 2.38.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191261648,"data":"google-cloud-vision 3.16.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191266088,"data":"google-cloud-videointelligence 2.21.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191270288,"data":"grpc-google-iam-v1 0.14.6 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191274548,"data":"google-cloud-functions 1.25.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191278878,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191283118,"data":"google-cloud-bigquery-connection 1.23.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191287508,"data":"grpcio-status 1.84.1 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191291768,"data":"tensorflow 2.21.0 requires protobuf\u003c8.0.0,\u003e=6.31.1, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191295998,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191300348,"data":"grain 0.2.18 requires protobuf\u003e=5.28.3, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191304718,"data":"google-cloud-dataproc 5.32.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191321228,"data":"google-cloud-language 2.22.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191326158,"data":"wandb 0.28.1 requires protobuf!=5.28.0,!=5.29.0,\u003c8,\u003e=5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191329328,"data":"googleapis-common-protos 1.76.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191332418,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191335428,"data":"tensorboard 2.21.0 requires protobuf\u003c8.0.0,\u003e=6.31.1, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191338498,"data":"google-cloud-firestore 2.34.1 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191341438,"data":"google-cloud-monitoring 2.32.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191344448,"data":"proto-plus 1.29.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191347498,"data":"google-cloud-datastore 2.27.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191350548,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191353538,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191356608,"data":"google-cloud-storage-control 1.17.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191359588,"data":"google-cloud-translate 3.28.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191362648,"data":"google-cloud-spanner 3.71.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191365748,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":365.191368788,"data":"google-cloud-resource-manager 1.19.0 requires protobuf\u003c8.0.0,\u003e=6.33.5, but you have protobuf 4.25.9 which is incompatible.\n"}
+,{"stream_name":"stdout","time":365.641328484,"data":"18:22:40 llama.cpp CPU build 328s\n"}
+,{"stream_name":"stderr","time":370.568530858,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":373.12870219,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":373.12872801,"data":"I0000 00:00:1796235767.539963       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":374.998235549,"data":"\"/usr/local/lib/python3.13/dist-packages/tensorflow/_api/v2/__internal__/__init__.py\", line 8, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998269019,"data":"    from tensorflow._api.v2.__internal__ import autograph\n"}
+,{"stream_name":"stdout","time":374.998273769,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/_api/v2/__internal__/autograph/__init__.py\", line 8, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998295459,"data":"    from tensorflow.python.autograph.core.ag_ctx import control_status_ctx # line: 34\n"}
+,{"stream_name":"stdout","time":374.998299389,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":374.998302889,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/autograph/core/ag_ctx.py\", line 21, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998306519,"data":"    from tensorflow.python.autograph.utils import ag_logging\n"}
+,{"stream_name":"stdout","time":374.998310009,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/autograph/utils/__init__.py\", line 17, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998313599,"data":"    from tensorflow.python.autograph.utils.context_managers import control_dependency_on_returns\n"}
+,{"stream_name":"stdout","time":374.998317109,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/autograph/utils/context_managers.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998320569,"data":"    from tensorflow.python.framework import ops\n"}
+,{"stream_name":"stdout","time":374.998323729,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/framework/ops.py\", line 33, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998327159,"data":"    from tensorflow.core.framework import attr_value_pb2\n"}
+,{"stream_name":"stdout","time":374.998330239,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/core/framework/attr_value_pb2.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":374.998333719,"data":"    from google.protobuf import runtime_version as _runtime_version\n"}
+,{"stream_name":"stdout","time":374.998337409,"data":"ImportError: cannot import name 'runtime_version' from 'google.protobuf' (/usr/local/lib/python3.13/dist-packages/google/protobuf/__init__.py)\n"}
+,{"stream_name":"stdout","time":374.998340719,"data":"\n"}
+,{"stream_name":"stdout","time":375.007229748,"data":"\"/usr/local/lib/python3.13/dist-packages/tensorflow/_api/v2/__internal__/__init__.py\", line 8, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007268028,"data":"    from tensorflow._api.v2.__internal__ import autograph\n"}
+,{"stream_name":"stdout","time":375.007278348,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/_api/v2/__internal__/autograph/__init__.py\", line 8, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007282568,"data":"    from tensorflow.python.autograph.core.ag_ctx import control_status_ctx # line: 34\n"}
+,{"stream_name":"stdout","time":375.007284888,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":375.007286888,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/autograph/core/ag_ctx.py\", line 21, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007289039,"data":"    from tensorflow.python.autograph.utils import ag_logging\n"}
+,{"stream_name":"stdout","time":375.007292259,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/autograph/utils/__init__.py\", line 17, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007295779,"data":"    from tensorflow.python.autograph.utils.context_managers import control_dependency_on_returns\n"}
+,{"stream_name":"stdout","time":375.007298948,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/autograph/utils/context_managers.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007322808,"data":"    from tensorflow.python.framework import ops\n"}
+,{"stream_name":"stdout","time":375.007326739,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/python/framework/ops.py\", line 33, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007330479,"data":"    from tensorflow.core.framework import attr_value_pb2\n"}
+,{"stream_name":"stdout","time":375.007334068,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tensorflow/core/framework/attr_value_pb2.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":375.007337899,"data":"    from google.protobuf import runtime_version as _runtime_version\n"}
+,{"stream_name":"stdout","time":375.007341159,"data":"ImportError: cannot import name 'runtime_version' from 'google.protobuf' (/usr/local/lib/python3.13/dist-packages/google/protobuf/__init__.py)\n"}
+,{"stream_name":"stdout","time":375.007344808,"data":"\n"}
+,{"stream_name":"stdout","time":375.007639469,"data":"18:22:49 DONE\n"}
+,{"stream_name":"stderr","time":378.252836694,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":378.252871843,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":378.515243409,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":378.515266689,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":379.24659683,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":380.250848315,"data":"[NbConvertApp] Writing 331532 bytes to __results__.html\n"}
+]

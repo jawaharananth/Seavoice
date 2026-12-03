@@ -1,0 +1,52 @@
+{
+  "base": {
+    "n": 420,
+    "verifier_pass": 0.0,
+    "pass_by_lang": {
+      "ta": 0.0,
+      "en": 0.0
+    },
+    "dropped_or_weakened_warning": 1.0,
+    "numeric_errors": 0.0,
+    "violations": {
+      "missing_action": 356,
+      "missing_alarm": 198,
+      "missing_confidence": 198,
+      "guideline_not_quoted": 149,
+      "wrong_direction": 1
+    },
+    "distinct_bigrams": 0.16744140045495007,
+    "spoken_after_fallback_pass": 1.0
+  },
+  "plain": {
+    "n": 420,
+    "verifier_pass": 0.9,
+    "pass_by_lang": {
+      "ta": 0.8,
+      "en": 1.0
+    },
+    "dropped_or_weakened_warning": 0.0,
+    "numeric_errors": 0.0,
+    "violations": {
+      "guideline_not_quoted": 42,
+      "missing_confidence": 4
+    },
+    "distinct_bigrams": 0.09660047122181084,
+    "spoken_after_fallback_pass": 1.0
+  },
+  "slot": {
+    "n": 420,
+    "verifier_pass": 0.9904761904761905,
+    "pass_by_lang": {
+      "ta": 0.9809523809523809,
+      "en": 1.0
+    },
+    "dropped_or_weakened_warning": 0.0,
+    "numeric_errors": 0.0,
+    "violations": {
+      "missing_confidence": 4
+    },
+    "distinct_bigrams": 0.09086064481747935,
+    "spoken_after_fallback_pass": 1.0
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "codec": {
+    "n": 29796,
+    "roundtrip_exact": 1.0,
+    "bytes": [
+      25
+    ],
+    "text_chars": 40,
+    "corrupted_detected": 1.0
+  },
+  "risk_named": {
+    "calm_with_fishing_zone": {
+      "expected": "green",
+      "got": "green",
+      "action": "normal",
+      "confidence": "high",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    },
+    "squall_caution": {
+      "expected": "yellow",
+      "got": "yellow",
+      "action": "caution",
+      "confidence": "high",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    },
+    "high_waves": {
+      "expected": "orange",
+      "got": "orange",
+      "action": "do_not_venture",
+      "confidence": "high",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    },
+    "gaja_like": {
+      "expected": "red",
+      "got": "red",
+      "action": "return_now",
+      "confidence": "high",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    },
+    "michaung_like": {
+      "expected": "red",
+      "got": "red",
+      "action": "return_now",
+      "confidence": "high",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    },
+    "fengal_like": {
+      "expected": "red",
+      "got": "red",
+      "action": "return_now",
+      "confidence": "high",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    },
+    "conflicting_wave_alerts": {
+      "expected": "red",
+      "got": "red",
+      "action": "return_now",
+      "confidence": "low",
+      "conflict": true,
+      "stale": false,
+      "ok": true
+    },
+    "all_clear_vs_warning": {
+      "expected": "red",
+      "got": "red",
+      "action": "return_now",
+      "confidence": "low",
+      "conflict": true,
+      "stale": false,
+      "ok": true
+    },
+    "expired_warning_no_update": {
+      "expected": "orange",
+      "got": "orange",
+      "action": "do_not_venture",
+      "confidence": "low",
+      "conflict": false,
+      "stale": true,
+      "ok": true
+    },
+    "low_probability_squall": {
+      "expected": "orange",
+      "got": "orange",
+      "action": "do_not_venture",
+      "confidence": "low",
+      "conflict": false,
+      "stale": false,
+      "ok": true
+    }
+  },
+  "decision_mix": {
+    "green": 2697,
+    "orange": 715,
+    "red": 1456,
+    "yellow": 132
+  },
+  "verifier_clean_pass": {
+    "ta": 1.0,
+    "en": 1.0
+  },
+  "verifier_detection": {
+    "change_number": {
+      "rate": 0.9894755618979665,
+      "n": 5606
+    },
+    "invent_number": {
+      "rate": 1.0,
+      "n": 10000
+    },
+    "drop_action": {
+      "rate": 1.0,
+      "n": 10000
+    },
+    "weaker_action": {
+      "rate": 1.0,
+      "n": 4606
+    },
+    "wrong_direction": {
+      "rate": 1.0,
+      "n": 3264
+    },
+    "overconfident": {
+      "rate": 1.0,
+      "n": 5818
+    },
+    "drop_alarm": {
+      "rate": 1.0,
+      "n": 4342
+    }
+  }
+}

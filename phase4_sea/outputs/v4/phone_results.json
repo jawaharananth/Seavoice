@@ -1,0 +1,86 @@
+{
+  "note": "x86 CPU limited to 4 threads as a phone stand-in; not an ARM phone measurement",
+  "llm": {
+    "1.7B_Q8_0": {
+      "size_mb": 1834.426208,
+      "prompt_tokens": 330.6,
+      "prompt_tok_per_s": 28.09072739759788,
+      "gen_tok_per_s": 8.226143972622703,
+      "latency_s_160_tokens": 31.306410694122313,
+      "peak_ram_mb": 2790.34765625
+    },
+    "1.7B_Q4_K_M": {
+      "size_mb": 1107.408736,
+      "prompt_tokens": 330.6,
+      "prompt_tok_per_s": 34.34853816175828,
+      "gen_tok_per_s": 11.100350029118335,
+      "latency_s_160_tokens": 24.348831939697266,
+      "peak_ram_mb": 2738.91015625
+    },
+    "1.7B_Q3_K_M": {
+      "size_mb": 939.538272,
+      "prompt_tokens": 330.6,
+      "prompt_tok_per_s": 36.04052689534502,
+      "gen_tok_per_s": 9.654756398939577,
+      "latency_s_160_tokens": 25.869269156455992,
+      "peak_ram_mb": 2214.47265625
+    },
+    "0.6B_Q8_0": {
+      "size_mb": 639.44688,
+      "prompt_tokens": 330.6,
+      "prompt_tok_per_s": 75.36021370078626,
+      "gen_tok_per_s": 16.811356014339204,
+      "latency_s_160_tokens": 14.014195966720582,
+      "peak_ram_mb": 1634.58203125
+    },
+    "0.6B_Q4_K_M": {
+      "size_mb": 396.704608,
+      "prompt_tokens": 330.6,
+      "prompt_tok_per_s": 95.627575197771,
+      "gen_tok_per_s": 21.554839239788087,
+      "latency_s_160_tokens": 10.998878407478333,
+      "peak_ram_mb": 1609.0
+    },
+    "0.6B_Q3_K_M": {
+      "size_mb": 347.126624,
+      "prompt_tokens": 330.6,
+      "prompt_tok_per_s": 103.83921717114558,
+      "gen_tok_per_s": 20.557270134752876,
+      "latency_s_160_tokens": 10.993895244598388,
+      "peak_ram_mb": 1450.0703125
+    }
+  },
+  "tts": {
+    "model": "facebook/mms-tts-tam",
+    "sampling_rate": 16000,
+    "mean_share_of_chars_tts_cannot_voice_in_verified_text": 0.043642518450979315,
+    "digits_in_vocab": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "real_time_factor_4_threads": 0.5650589058769101
+  },
+  "round_trip": {
+    "asr_model": "facebook/mms-1b-all (tam)",
+    "raw_text_to_speech": {
+      "n": 70,
+      "mean_cer": 0.15523148927320354,
+      "numbers_heard": 0.0234375,
+      "action_heard": 0.9714285714285714
+    },
+    "speakable_text_to_speech": {
+      "n": 70,
+      "mean_cer": 0.08041437288279962,
+      "numbers_heard": 0.71875,
+      "action_heard": 1.0
+    }
+  },
+  "finished": "2026-12-02 20:23:06"
+}

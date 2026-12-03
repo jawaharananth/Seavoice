@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+phase2_speak/outputs/lora_*/
+phase2_speak/kaggle_data/

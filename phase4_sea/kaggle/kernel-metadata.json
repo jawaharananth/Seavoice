@@ -1,0 +1,13 @@
+{
+  "id": "jawaharananth/seavoice-phase4-phone",
+  "title": "seavoice-phase4-phone",
+  "code_file": "phone_bench.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["jawaharananth/seavoice-phase3-bundle", "jawaharananth/seavoice-phase4-bundle"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
